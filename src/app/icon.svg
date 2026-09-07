@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Minimalist Monolithic Canvas Background -->
+  <rect width="64" height="64" rx="14" fill="#222326"/>
+  
+  <!-- Subtle Internal Architectural Hairline Frame -->
+  <rect x="5" y="5" width="54" height="54" rx="10" stroke="#D8D3CA" stroke-opacity="0.2" stroke-width="1"/>
+
+  <!-- Architectural 'A' Monogram: Pure Euclidean Forms -->
+  <line x1="18" y1="48" x2="32" y2="16" stroke="#F7F6F2" stroke-width="3" stroke-linecap="round"/>
+  <line x1="32" y1="16" x2="46" y2="48" stroke="#F7F6F2" stroke-width="3" stroke-linecap="round"/>
+  <line x1="21" y1="36" x2="47" y2="36" stroke="#D8D3CA" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="32" cy="27" r="2.2" fill="#D8D3CA"/>
+</svg>
