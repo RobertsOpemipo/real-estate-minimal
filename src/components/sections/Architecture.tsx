@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { motion, AnimatePresence, type Variants } from "motion/react";
+import { motion, AnimatePresence } from "motion/react";
 import { Plus, Minus } from "lucide-react";
 
 interface Principle {
@@ -35,15 +35,6 @@ const principles: Principle[] = [
     detail: "Geothermal floor coils combined with continuous cross-ventilation shafts.",
   },
 ];
-
-const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] },
-  },
-};
 
 export default function Architecture() {
   const [expandedIndex, setExpandedIndex] = useState<number | null>(0);
@@ -85,8 +76,8 @@ export default function Architecture() {
             <div className="absolute inset-0 bg-gradient-to-t from-[#222326]/40 via-transparent to-transparent" />
             
             <div className="absolute bottom-6 left-6 right-6 flex items-center justify-between text-[#F7F6F2]">
-              <span className="text-[10px] uppercase tracking-[0.25em] font-medium">Detail 04 — Joinery</span>
-              <span className="text-[10px] uppercase tracking-[0.25em] text-[#D8D3CA]/80">Gotland Project</span>
+              <span className="text-[11px] uppercase tracking-[0.25em] font-medium">Detail 04 — Joinery</span>
+              <span className="text-[11px] uppercase tracking-[0.25em] text-[#D8D3CA]/80">Gotland Project</span>
             </div>
           </div>
 
@@ -94,15 +85,15 @@ export default function Architecture() {
           <div className="grid grid-cols-3 gap-4 p-5 rounded-xl bg-[#EFECE6] border border-[#D8D3CA]/60 text-center">
             <div>
               <span className="block font-serif text-xl sm:text-2xl text-[#222326]">A+</span>
-              <span className="text-[9px] uppercase tracking-widest text-[#6E6D6B]">Efficiency</span>
+              <span className="text-[11px] uppercase tracking-widest text-[#6E6D6B]">Efficiency</span>
             </div>
             <div className="border-x border-[#D8D3CA]">
               <span className="block font-serif text-xl sm:text-2xl text-[#222326]">100%</span>
-              <span className="text-[9px] uppercase tracking-widest text-[#6E6D6B]">Renewable</span>
+              <span className="text-[11px] uppercase tracking-widest text-[#6E6D6B]">Renewable</span>
             </div>
             <div>
               <span className="block font-serif text-xl sm:text-2xl text-[#222326]">500y</span>
-              <span className="text-[9px] uppercase tracking-widest text-[#6E6D6B]">Horizon</span>
+              <span className="text-[11px] uppercase tracking-widest text-[#6E6D6B]">Horizon</span>
             </div>
           </div>
         </div>
@@ -113,27 +104,33 @@ export default function Architecture() {
             const isExpanded = expandedIndex === index;
             return (
               <div key={item.number} className="py-6 first:pt-0 last:pb-0">
-                <button
-                  onClick={() => togglePrinciple(index)}
-                  className="w-full flex items-start justify-between text-left group gap-4 cursor-pointer"
-                >
-                  <div className="flex items-baseline gap-6">
-                    <span className="text-xs font-sans text-[#6E6D6B] tracking-widest">
-                      {item.number}
+                <h3 className="font-serif text-2xl sm:text-3xl uppercase tracking-wider text-[#222326]">
+                  <button
+                    type="button"
+                    onClick={() => togglePrinciple(index)}
+                    aria-expanded={isExpanded}
+                    aria-controls={`principle-panel-${item.number}`}
+                    className="w-full flex items-start justify-between text-left group gap-4 cursor-pointer uppercase tracking-wider"
+                  >
+                    <span className="flex items-baseline gap-6">
+                      <span className="text-xs font-sans text-[#6E6D6B] tracking-widest">
+                        {item.number}
+                      </span>
+                      <span className="group-hover:text-[#6E6D6B] transition-colors">
+                        {item.title}
+                      </span>
                     </span>
-                    <h3 className="font-serif text-2xl sm:text-3xl uppercase tracking-wider text-[#222326] group-hover:text-[#6E6D6B] transition-colors">
-                      {item.title}
-                    </h3>
-                  </div>
 
-                  <div className="p-1 rounded-full border border-[#D8D3CA] text-[#222326] group-hover:bg-[#222326] group-hover:text-[#F7F6F2] transition-colors">
-                    {isExpanded ? <Minus size={14} /> : <Plus size={14} />}
-                  </div>
-                </button>
+                    <span aria-hidden="true" className="p-1 rounded-full border border-[#D8D3CA] text-[#222326] group-hover:bg-[#222326] group-hover:text-[#F7F6F2] transition-colors">
+                      {isExpanded ? <Minus size={14} /> : <Plus size={14} />}
+                    </span>
+                  </button>
+                </h3>
 
                 <AnimatePresence initial={false}>
                   {isExpanded && (
                     <motion.div
+                      id={`principle-panel-${item.number}`}
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: "auto", opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}

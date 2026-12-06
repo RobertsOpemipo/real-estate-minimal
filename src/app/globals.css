@@ -23,3 +23,24 @@ h1, h2, h3, h4, h5, h6 {
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
+/* Custom cursor (CustomCursor.tsx) replaces the native pointer on mouse devices.
+   Text fields keep the native I-beam so typing still feels normal. */
+html.has-custom-cursor,
+html.has-custom-cursor * {
+  cursor: none !important;
+}
+
+html.has-custom-cursor input,
+html.has-custom-cursor textarea {
+  cursor: text !important;
+}
+
+/* Consistent, visible keyboard focus */
+:focus-visible {
+  outline: 2px solid var(--color-text-primary);
+  outline-offset: 3px;
+}
+
+footer :focus-visible {
+  outline-color: var(--color-canvas);
+}

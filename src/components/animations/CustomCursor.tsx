@@ -14,43 +14,40 @@ export default function CustomCursor() {
   const cursorY = useSpring(-100, springConfig);
 
   useEffect(() => {
-    // Disable on non-pointer / touch devices
-    if (window.matchMedia("(hover: none)").matches) return;
+    // Only on devices with a precise pointer, and not for people who prefer reduced motion
+    const supported =
+      window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!supported) return;
+
+    // Hide the native cursor while the custom one is active (see globals.css)
+    document.documentElement.classList.add("has-custom-cursor");
 
     const moveCursor = (e: MouseEvent) => {
       cursorX.set(e.clientX);
       cursorY.set(e.clientY);
-      if (!isVisible) setIsVisible(true);
+      setIsVisible(true);
     };
 
     const handleMouseOver = (e: MouseEvent) => {
-      const target = e.target as HTMLElement;
-      const interactiveEl = target.closest("[data-cursor]") as HTMLElement | null;
-
-      if (interactiveEl) {
-        setIsHovered(true);
-        setCursorText(interactiveEl.getAttribute("data-cursor") || "");
-      } else {
-        setIsHovered(false);
-        setCursorText("");
-      }
+      const interactiveEl = (e.target as HTMLElement).closest<HTMLElement>("[data-cursor]");
+      setIsHovered(Boolean(interactiveEl));
+      setCursorText(interactiveEl?.dataset.cursor ?? "");
     };
 
     const handleMouseLeave = () => setIsVisible(false);
-    const handleMouseEnter = () => setIsVisible(true);
 
     window.addEventListener("mousemove", moveCursor);
     window.addEventListener("mouseover", handleMouseOver);
-    document.addEventListener("mouseleave", handleMouseLeave);
-    document.addEventListener("mouseenter", handleMouseEnter);
+    document.documentElement.addEventListener("mouseleave", handleMouseLeave);
 
     return () => {
+      document.documentElement.classList.remove("has-custom-cursor");
       window.removeEventListener("mousemove", moveCursor);
       window.removeEventListener("mouseover", handleMouseOver);
-      document.removeEventListener("mouseleave", handleMouseLeave);
-      document.removeEventListener("mouseenter", handleMouseEnter);
+      document.documentElement.removeEventListener("mouseleave", handleMouseLeave);
     };
-  }, [cursorX, cursorY, isVisible]);
+  }, [cursorX, cursorY]);
 
   if (!isVisible) return null;
 
@@ -75,7 +72,6 @@ export default function CustomCursor() {
         <motion.span
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 0.8 }}
           className="text-[9px] uppercase tracking-[0.2em] font-sans font-medium text-[#F7F6F2] select-none"
         >
           {cursorText}

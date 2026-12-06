@@ -42,7 +42,7 @@ export default function Hero() {
             variants={fadeUpVariants}
             className="flex items-center gap-3 text-xs uppercase tracking-[0.3em] text-[#6E6D6B] mb-6"
           >
-            <span className="w-2 h-2 rounded-full bg-[#222326]/60 animate-pulse" />
+            <span aria-hidden="true" className="w-2 h-2 rounded-full bg-[#222326]/60 motion-safe:animate-pulse" />
             <span>Edition 04 / Stockholm Archipelago</span>
           </motion.div>
         </div>
@@ -53,17 +53,19 @@ export default function Hero() {
             variants={fadeUpVariants}
             className="font-serif text-5xl sm:text-7xl md:text-8xl lg:text-9xl tracking-tight uppercase leading-[0.9] text-[#222326]"
           >
-            Sanctuary
+            Sanctuary<span className="sr-only"> in Light</span>
           </motion.h1>
         </div>
 
         <div className="overflow-hidden w-full flex flex-col md:flex-row md:items-baseline justify-between gap-6 mt-2">
-          <motion.h1
+          {/* Second visual line of the heading; the full text is already in the h1 above */}
+          <motion.p
             variants={fadeUpVariants}
+            aria-hidden="true"
             className="font-serif text-5xl sm:text-7xl md:text-8xl lg:text-9xl tracking-tight uppercase leading-[0.9] text-[#6E6D6B]"
           >
             In Light
-          </motion.h1>
+          </motion.p>
 
           <motion.p
             variants={fadeUpVariants}
@@ -85,7 +87,7 @@ export default function Hero() {
         {/* Architectural Image */}
         <Image
           src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=85"
-          alt="Minimalist Scandinavian Villa"
+          alt="Minimalist Scandinavian villa with timber cladding and floor-to-ceiling glazing"
           fill
           priority
           sizes="(max-width: 1280px) 100vw, 1280px"
@@ -99,17 +101,17 @@ export default function Hero() {
         <div className="absolute bottom-6 left-6 right-6 flex flex-wrap items-end justify-between gap-4 text-[#F7F6F2]">
           <div className="bg-[#222326]/60 backdrop-blur-md px-5 py-3 rounded-full border border-white/10 flex items-center gap-6">
             <div>
-              <span className="block text-[9px] uppercase tracking-widest text-[#D8D3CA]/70">Scale</span>
+              <span className="block text-[11px] uppercase tracking-widest text-[#D8D3CA]">Scale</span>
               <span className="text-xs tracking-wider uppercase font-medium">680 m²</span>
             </div>
             <div className="h-6 w-px bg-white/20" />
             <div>
-              <span className="block text-[9px] uppercase tracking-widest text-[#D8D3CA]/70">Site</span>
+              <span className="block text-[11px] uppercase tracking-widest text-[#D8D3CA]">Site</span>
               <span className="text-xs tracking-wider uppercase font-medium">Archipelago 11</span>
             </div>
             <div className="h-6 w-px bg-white/20" />
             <div>
-              <span className="block text-[9px] uppercase tracking-widest text-[#D8D3CA]/70">Status</span>
+              <span className="block text-[11px] uppercase tracking-widest text-[#D8D3CA]">Status</span>
               <span className="text-xs tracking-wider uppercase font-medium">Private Sale</span>
             </div>
           </div>
@@ -119,7 +121,7 @@ export default function Hero() {
             className="hidden sm:flex items-center gap-2 bg-[#F7F6F2] text-[#222326] px-5 py-3 rounded-full text-xs uppercase tracking-widest hover:bg-[#EFECE6] transition-colors shadow-lg"
           >
             <span>Explore Layout</span>
-            <ArrowDownRight size={14} />
+            <ArrowDownRight size={14} aria-hidden="true" />
           </a>
         </div>
       </motion.div>
@@ -132,7 +134,7 @@ export default function Hero() {
         className="w-full max-w-7xl mx-auto flex items-center justify-between pt-8 text-[11px] uppercase tracking-[0.2em] text-[#6E6D6B]"
       >
         <span>Architectural Integrity</span>
-        <span className="animate-bounce">Scroll Down</span>
+        <span className="motion-safe:animate-bounce">Scroll Down</span>
         <span>Est. 2026</span>
       </motion.div>
     </section>

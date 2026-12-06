@@ -106,50 +106,53 @@ export default function Amenities() {
             return (
               <button
                 key={item.id}
+                type="button"
                 onClick={() => setSelectedId(item.id)}
+                aria-pressed={isActive}
                 className={`group relative text-left p-6 rounded-2xl transition-all duration-300 border cursor-pointer ${
                   isActive
                     ? "bg-[#EFECE6] border-[#D8D3CA] shadow-sm"
                     : "bg-transparent border-transparent hover:bg-[#EFECE6]/50"
                 }`}
               >
-                <div className="flex items-center justify-between mb-1">
-                  <span className="text-[10px] uppercase tracking-[0.25em] text-[#6E6D6B]">
+                <span className="flex items-center justify-between mb-1">
+                  <span className="text-[11px] uppercase tracking-[0.25em] text-[#6E6D6B]">
                     {item.subtitle}
                   </span>
                   {isActive && (
                     <motion.span
+                      aria-hidden="true"
                       layoutId="activeDot"
                       className="w-1.5 h-1.5 rounded-full bg-[#222326]"
                     />
                   )}
-                </div>
-                <h3 className="font-serif text-xl sm:text-2xl uppercase tracking-wider text-[#222326] mb-2">
+                </span>
+                <span className="block font-serif text-xl sm:text-2xl uppercase tracking-wider text-[#222326] mb-2">
                   {item.title}
-                </h3>
-                <p className="text-xs text-[#6E6D6B] leading-relaxed line-clamp-2">
+                </span>
+                <span className="block text-xs text-[#6E6D6B] leading-relaxed line-clamp-2">
                   {item.description}
-                </p>
+                </span>
 
                 {/* Expanded specs shown for the selected item */}
                 <AnimatePresence>
                   {isActive && (
-                    <motion.div
+                    <motion.span
                       initial={{ opacity: 0, height: 0 }}
                       animate={{ opacity: 1, height: "auto" }}
                       exit={{ opacity: 0, height: 0 }}
                       transition={{ duration: 0.3 }}
-                      className="mt-4 pt-4 border-t border-[#D8D3CA]/70 flex flex-wrap gap-2"
+                      className="mt-4 pt-4 overflow-hidden border-t border-[#D8D3CA]/70 flex flex-wrap gap-2"
                     >
                       {item.specs.map((spec) => (
                         <span
                           key={spec}
-                          className="text-[10px] uppercase tracking-widest px-2.5 py-1 rounded-full bg-[#F7F6F2] text-[#222326] border border-[#D8D3CA]/50"
+                          className="text-[11px] uppercase tracking-widest px-2.5 py-1 rounded-full bg-[#F7F6F2] text-[#222326] border border-[#D8D3CA]/50"
                         >
                           {spec}
                         </span>
                       ))}
-                    </motion.div>
+                    </motion.span>
                   )}
                 </AnimatePresence>
               </button>
@@ -159,7 +162,10 @@ export default function Amenities() {
 
         {/* Right Column: Dynamic Image Switcher */}
         <div className="lg:col-span-7">
-          <div className="relative aspect-[4/3] sm:aspect-[16/10] w-full rounded-2xl overflow-hidden bg-[#EFECE6] shadow-sm">
+          <div
+            aria-live="polite"
+            className="relative aspect-[4/3] sm:aspect-[16/10] w-full rounded-2xl overflow-hidden bg-[#EFECE6] shadow-sm"
+          >
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeExperience.id}
@@ -181,7 +187,7 @@ export default function Amenities() {
                 {/* Overlay Badge */}
                 <div className="absolute bottom-6 left-6 right-6 flex items-end justify-between text-[#F7F6F2]">
                   <div>
-                    <span className="text-[10px] uppercase tracking-[0.3em] text-[#D8D3CA]/80 block mb-1">
+                    <span className="text-[11px] uppercase tracking-[0.3em] text-[#D8D3CA]/80 block mb-1">
                       {activeExperience.subtitle}
                     </span>
                     <p className="font-serif text-2xl uppercase tracking-wider">
@@ -189,7 +195,7 @@ export default function Amenities() {
                     </p>
                   </div>
                   <span className="text-xs font-sans uppercase tracking-widest px-3 py-1.5 rounded-full bg-white/20 backdrop-blur-md border border-white/20">
-                    Live View
+                    Illustrative
                   </span>
                 </div>
               </motion.div>
@@ -205,7 +211,7 @@ export default function Amenities() {
           return (
             <div key={feat.title} className="flex flex-col gap-3">
               <div className="w-9 h-9 rounded-full bg-[#EFECE6] border border-[#D8D3CA] flex items-center justify-center text-[#222326]">
-                <Icon size={16} strokeWidth={1.5} />
+                <Icon size={16} strokeWidth={1.5} aria-hidden="true" />
               </div>
               <h4 className="font-serif text-lg uppercase tracking-wider text-[#222326]">
                 {feat.title}

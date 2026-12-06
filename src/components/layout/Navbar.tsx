@@ -3,18 +3,8 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence, useScroll, useMotionValueEvent, type Variants } from "motion/react";
 import { Menu, X } from "lucide-react";
-
-interface NavItem {
-  name: string;
-  href: string;
-}
-
-const navLinks: NavItem[] = [
-  { name: "Residences", href: "#residences" },
-  { name: "Architecture", href: "#architecture" },
-  { name: "Amenities", href: "#amenities" },
-  { name: "Inquiries", href: "#inquiries" },
-];
+import { NAV_LINKS, SITE } from "@/lib/site";
+import { useScrollLock } from "@/components/animations/SmoothScroll";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -25,12 +15,17 @@ export default function Navbar() {
     setIsScrolled(latest > 50);
   });
 
-  // Lock body scroll when mobile menu is open
+  // Lock page scroll while the mobile menu is open
+  useScrollLock(isOpen);
+
+  // Close the mobile menu with Escape
   useEffect(() => {
-    document.body.style.overflow = isOpen ? "hidden" : "unset";
-    return () => {
-      document.body.style.overflow = "unset";
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsOpen(false);
     };
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
   }, [isOpen]);
 
   const menuVariants: Variants = {
@@ -88,7 +83,7 @@ export default function Navbar() {
 
           {/* Desktop Nav Items */}
           <div className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
+            {NAV_LINKS.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
@@ -111,8 +106,11 @@ export default function Navbar() {
 
           {/* Mobile Menu Trigger Button */}
           <button
+            type="button"
             onClick={() => setIsOpen(!isOpen)}
-            aria-label="Toggle Menu"
+            aria-label="Open menu"
+            aria-expanded={isOpen}
+            aria-controls="mobile-menu"
             className="md:hidden p-1.5 text-[#222326] hover:opacity-70 transition-opacity"
           >
             <Menu size={22} strokeWidth={1.5} />
@@ -128,6 +126,10 @@ export default function Navbar() {
             initial="closed"
             animate="open"
             exit="closed"
+            id="mobile-menu"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Site menu"
             className="fixed inset-0 z-50 flex flex-col justify-between bg-[#F7F6F2]/95 backdrop-blur-2xl p-8 md:hidden"
           >
             {/* Top Bar inside Overlay */}
@@ -136,8 +138,10 @@ export default function Navbar() {
                 Aethelgard
               </span>
               <button
+                type="button"
+                autoFocus
                 onClick={() => setIsOpen(false)}
-                aria-label="Close Menu"
+                aria-label="Close menu"
                 className="p-2 text-[#222326] hover:opacity-70 transition-opacity"
               >
                 <X size={24} strokeWidth={1.5} />
@@ -146,7 +150,7 @@ export default function Navbar() {
 
             {/* Staggered Navigation Links */}
             <div className="flex flex-col gap-6 my-auto">
-              {navLinks.map((link, idx) => (
+              {NAV_LINKS.map((link, idx) => (
                 <div key={link.name} className="overflow-hidden">
                   <motion.div variants={linkVariants}>
                     <a
@@ -154,7 +158,7 @@ export default function Navbar() {
                       onClick={() => setIsOpen(false)}
                       className="group flex items-baseline gap-4 font-serif text-3xl sm:text-4xl uppercase tracking-wider text-[#222326]"
                     >
-                      <span className="text-xs font-sans text-[#6E6D6B] tracking-normal">
+                      <span aria-hidden="true" className="text-xs font-sans text-[#6E6D6B] tracking-normal">
                         0{idx + 1}
                       </span>
                       <span className="group-hover:translate-x-2 transition-transform duration-300">
@@ -173,7 +177,7 @@ export default function Navbar() {
             >
               <div className="flex justify-between items-center">
                 <span>Direct Line</span>
-                <span className="text-[#222326]">+1 (800) 249-1090</span>
+                <a href={SITE.phoneHref} className="text-[#222326]">{SITE.phoneDisplay}</a>
               </div>
               <div className="flex justify-between items-center">
                 <span>Location</span>

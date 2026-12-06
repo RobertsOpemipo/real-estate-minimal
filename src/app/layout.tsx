@@ -2,18 +2,16 @@ import type { Metadata } from "next";
 import { cinzel, plusJakartaSans } from "@/lib/fonts";
 import SmoothScroll from "@/components/animations/SmoothScroll";
 import CustomCursor from "@/components/animations/CustomCursor";
+import { SITE, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://aethelgard.com";
-
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Aethelgard | Minimalist Architectural Sanctuaries",
+    default: SITE.title,
     template: "%s | Aethelgard",
   },
-  description:
-    "Curated Nordic sanctuaries, coastal villas, and monolithic estates designed for generational permanence.",
+  description: SITE.description,
   keywords: [
     "Luxury Real Estate Stockholm",
     "Scandinavian Architecture",
@@ -26,24 +24,22 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: siteUrl,
-    title: "Aethelgard | Minimalist Architectural Sanctuaries",
-    description:
-      "Curated Nordic sanctuaries, coastal villas, and monolithic estates designed for generational permanence.",
+    url: "/",
+    title: SITE.title,
+    description: SITE.description,
     siteName: "Aethelgard",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Aethelgard | Minimalist Architectural Sanctuaries",
-    description:
-      "Curated Nordic sanctuaries, coastal villas, and monolithic estates designed for generational permanence.",
+    title: SITE.title,
+    description: SITE.description,
   },
   robots: {
     index: true,
     follow: true,
   },
   alternates: {
-    canonical: siteUrl,
+    canonical: "/",
   },
 };
 
