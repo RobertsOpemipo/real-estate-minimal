@@ -22,8 +22,17 @@ const InquirySchema = z.object({
   honeypot: z.string().max(0, "Bot detected"),
 });
 
+/**
+ * Inquiry delivery is switched off by default: the form validates input and shows a
+ * confirmation, but nothing is emailed or stored. Set INQUIRY_DELIVERY_ENABLED=true
+ * (plus the Resend variables below) to send inquiries by email.
+ */
+const DELIVERY_ENABLED = process.env.INQUIRY_DELIVERY_ENABLED === "true";
+
 export type ActionState = {
   success: boolean;
+  /** False when the form ran in preview mode and nothing was sent. */
+  delivered?: boolean;
   message?: string;
   fieldErrors?: Partial<Record<string, string[]>>;
   /** Submitted values, echoed back so the form can be refilled after an error. */
@@ -60,7 +69,7 @@ let warnedNoRateLimit = false;
 
 async function checkRateLimit(): Promise<boolean> {
   if (!ratelimit) {
-    if (process.env.NODE_ENV === "production" && !warnedNoRateLimit) {
+    if (DELIVERY_ENABLED && process.env.NODE_ENV === "production" && !warnedNoRateLimit) {
       console.warn("Inquiry rate limiting is disabled: Upstash Redis is not configured.");
       warnedNoRateLimit = true;
     }
@@ -110,6 +119,10 @@ export async function submitInquiryAction(
       values,
       message: "Please correct the highlighted fields.",
     };
+  }
+
+  if (!DELIVERY_ENABLED) {
+    return { success: true, delivered: false };
   }
 
   if (!(await checkRateLimit())) {
@@ -237,5 +250,5 @@ export async function submitInquiryAction(
     console.error("Resend error (client receipt):", receiptResult.error);
   }
 
-  return { success: true };
+  return { success: true, delivered: true };
 }

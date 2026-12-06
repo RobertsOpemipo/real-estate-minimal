@@ -99,10 +99,12 @@ function InquiryForm({ onReset }: { onReset: () => void }) {
             <CheckCircle2 size={24} strokeWidth={1.5} aria-hidden="true" />
           </div>
           <h3 className="font-serif text-3xl uppercase tracking-wider text-[#222326] mb-3">
-            Inquiry Transmitted
+            {state.delivered === false ? "Inquiry Received" : "Inquiry Transmitted"}
           </h3>
           <p className="text-xs sm:text-sm text-[#6E6D6B] max-w-sm leading-relaxed uppercase tracking-wider mb-8">
-            Your request has been delivered to the partners. A confirmation copy is on its way to your inbox.
+            {state.delivered === false
+              ? "Thank you. This is a concept site, so your details were not sent or stored."
+              : "Your request has been delivered to the partners. A confirmation copy is on its way to your inbox."}
           </p>
           <button
             type="button"

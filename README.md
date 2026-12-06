@@ -17,7 +17,7 @@ A high-performance, single-page luxury real estate web experience built with **N
   - **Contextual Magnetic Cursor:** Custom cursor that tracks mouse movement and morphs into informational pills (`"PLAN"`, `"SELECT"`) over interactive nodes (disabled automatically on touch devices).
   - **Spatial Amenities Switcher:** Interactive tabbed viewer highlighting private vaults, saunas, and estate infrastructure.
 - **Production Lead Capture Pipeline:**
-  - Integrated viewing request form handled by a **Next.js Server Action**.
+  - Integrated viewing request form handled by a **Next.js Server Action** (in preview mode by default; see below).
   - Runtime payload validation via **Zod**.
   - Built-in anti-spam honeypot field and per-IP rate limiting via **Upstash Redis**.
   - User input is HTML-escaped before it is placed in emails.
@@ -95,10 +95,24 @@ cp .env.example .env.local   # then fill in the values
 npm run dev
 ```
 
+### Inquiry form
+
+By default the inquiry form is in **preview mode**: it validates input and shows a confirmation, but nothing is emailed or stored. To send inquiries by email, set `INQUIRY_DELIVERY_ENABLED=true` along with the Resend variables below.
+
 ### Environment variables
 
 | Variable | Required | Purpose |
 | :--- | :--- | :--- |
+| `INQUIRY_DELIVERY_ENABLED` | No | Set to `true` to email inquiries; anything else keeps the form in preview mode |
+| `RESEND_API_KEY` | When delivery is on | Sends inquiry emails |
+| `RESEND_FROM_EMAIL` | When delivery is on | Sender address on a domain verified in Resend |
+| `INQUIRY_RECIPIENT_EMAIL` | When delivery is on | Inbox that receives viewing requests |
+| `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | Recommended when delivery is on | Rate limits the form (3 requests per 10 minutes per IP) |
+| `NEXT_PUBLIC_SITE_URL` | Recommended | Canonical URL for metadata and the sitemap |
+
+With delivery on but the Resend variables missing, the form shows a "temporarily unavailable" message instead of failing silently.
+
+--- | :--- | :--- |
 | `RESEND_API_KEY` | Yes | Sends inquiry emails |
 | `RESEND_FROM_EMAIL` | Yes | Sender address on a domain verified in Resend |
 | `INQUIRY_RECIPIENT_EMAIL` | Yes | Inbox that receives viewing requests |
